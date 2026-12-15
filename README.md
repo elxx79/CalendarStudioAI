@@ -1,0 +1,2 @@
+# CalendarStudioAI
+Illustrator script
