@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar Studio AI — руководство по календарям в Illustrator</title>
+<meta name="theme-color" content="#111214">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px;color-scheme:dark;--acid:#d5ff51;--paper:#f3f4ef;--muted:#a8abb2;--line:#343639;--ink:#111214}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}a,button,input,select{font:inherit}button,select{cursor:pointer}button,input,select{color:inherit}button{border:none;background:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ccfff;outline-offset:4px}button:hover,nav a:hover,aside a:hover{color:var(--acid)}.wrap{max-width:1390px;width:92%;margin:auto}
+header{background:#111214f5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
+header .wrap,nav,.logo,.flex,.opts,.head{display:flex;align-items:center;gap:20px}header .wrap{justify-content:space-between;height:76px}nav{gap:30px;font-size:15px;color:#c3c6c8}.logo{gap:11px;font-size:20px;letter-spacing:-.7px;font-weight:700}
+.logo svg{width:34px;height:34px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:13px 22px;background:var(--acid);color:#14170f;font-weight:700;border-radius:9px;font-size:15px}.btn:hover{background:#ebffa8;color:#121212}.outline{background:transparent;border:1px solid #4b4e50;color:#f0f3f3}.outline:hover{background:#292c2e;color:white}header .btn{padding:9px 16px}.hero{display:grid;grid-template-columns:48% 52%;align-items:center;min-height:640px;padding:54px 0 62px;gap:0}
+.eyebrow,.tag,.mono{font:13px/1.5 "Courier New",monospace;text-transform:uppercase;letter-spacing:1.55px;color:var(--acid);font-weight:bold}.tag{border:1px solid #50583f;background:#242a19;border-radius:5px;padding:5px 9px;white-space:nowrap;letter-spacing:1px}.eyebrow{display:flex;gap:12px;align-items:center}.eyebrow:before{content:"";width:22px;height:2px;background:var(--acid)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(61px,7vw,107px);line-height:.96;letter-spacing:-.073em;margin:28px 0 24px;font-weight:600}h1 span{color:var(--acid)}.lead{max-width:465px;color:#c0c3c8;font-size:clamp(18px,1.4vw,21px);line-height:1.48;padding-right:24px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.hint{font-size:14px;color:var(--muted);margin:18px 0 0}.board{--accent:#d5ff51;--bg:#202224;position:relative;overflow:hidden;border:1px solid #383b3c;border-radius:24px;background:linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),#191b1d;background-size:28px 28px;padding:23px 6% 25px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.head{justify-content:space-between;gap:10px}.mono{color:#b7bcc1;letter-spacing:1px;font-weight:400}.arrows{display:flex;gap:7px}.arrows button{padding:0;display:grid;place-items:center;width:34px;height:34px;border:1px solid #505356;border-radius:50%;background:#222427}.arrows svg{height:16px;width:16px}
+.sheet{width:90%;margin:8px auto 10px;position:relative;background:var(--bg);color:#f3f4ef;border:1px solid #53575a;border-radius:3px;box-shadow:0 12px 30px #0006;isolation:isolate}
+.sheet:after,.sheet:before{content:"";position:absolute;inset:-10px;pointer-events:none;background:linear-gradient(#899090 0 0) top left/13px 1px,linear-gradient(#899090 0 0) top left/1px 13px,linear-gradient(#899090 0 0) bottom right/13px 1px,linear-gradient(#899090 0 0) bottom right/1px 13px;background-repeat:no-repeat}.sheet:after{transform:rotate(90deg);display:none}
+.month{background:var(--accent);color:#101314;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 6%;font-size:clamp(28px,3.3vw,50px);font-weight:bold;letter-spacing:-.065em;line-height:1.1}.month span{font-size:.52em;font-weight:400;letter-spacing:-.04em}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);padding:12px 4% 18px;font-size:clamp(16px,1.65vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#grid>*{text-align:center;display:grid;place-items:center;height:clamp(34px,3.5vw,51px)}#grid .wd{font-size:14px;letter-spacing:0;border-bottom:1px solid #505357;color:#b1b5b8;height:33px;margin-bottom:6px}#grid .red{color:var(--accent)}#grid .dim{color:#777b7f}#grid b{font-weight:500;line-height:1}#grid .focus b{background:var(--accent);color:#131515;border-radius:50%;display:grid;place-items:center;width:1.65em;aspect-ratio:1}.opts{justify-content:space-between;gap:10px}.swatches{display:flex;gap:10px}.swatches button{height:22px;width:22px;border-radius:100%;background:var(--c)}.swatches [aria-pressed=true]{outline:1px solid white;outline-offset:4px}.opts label{font-size:14px;display:flex;align-items:center;gap:7px}.opts input{accent-color:var(--accent);width:17px;height:17px}
+main{border-top:1px solid var(--line);display:grid;grid-template-columns:23% 1fr;gap:5%;padding-top:70px}aside{align-self:start;position:sticky;top:108px;display:grid;gap:4px}aside a{padding:8px 0;color:#bfc3c7;font-size:15px}aside .mono{margin-bottom:13px}aside a.current{color:var(--acid)}input[type=search]{border:1px solid #484a4d;background:#1a1c1e;padding:12px;border-radius:9px;width:100%;margin:0 0 12px}
+article{min-width:0}section{border-bottom:1px solid var(--line);padding:0 0 64px;margin-bottom:62px}h2{font-size:clamp(32px,3.5vw,54px);line-height:1.08;letter-spacing:-.052em;font-weight:500;margin-bottom:22px}h3{font-size:21px;letter-spacing:-.035em;margin:24px 0 8px}article p,li{color:#c3c7cb;max-width:76ch}article strong,li strong{color:var(--paper)}li{margin:12px 0;padding-left:8px}li::marker{font:16px monospace;color:var(--acid)}ol{padding-left:22px}kbd,code{font:15px monospace;background:#2c2e31;color:#f5f6ed;border-radius:5px;padding:3px 7px;overflow-wrap:anywhere}
+.call{border-left:3px solid var(--acid);padding:16px 21px;background:#1d211a;margin:24px 0 0;color:#e0e6d9}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0}.step{border-top:1px solid #56585d;font-size:15px;color:#b4b8bc;padding:17px 10px 0 0}.step strong{display:block;color:white;font-size:18px;margin-bottom:6px}.step svg{width:38px;height:38px;display:block;margin-bottom:18px;color:var(--acid)}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0 0}.catalog button{text-align:left;background:#1c1e21;border-radius:12px;overflow:hidden;border:1px solid #34383c;padding:0 0 13px}.catalog button[aria-pressed=true]{border-color:var(--acid)}.catalog svg{width:100%;display:block;background:#24272b;margin-bottom:10px}.catalog strong{display:block;font-weight:500;padding:0 12px;font-size:15px}.catalog button:hover{border-color:var(--acid)}#choice{min-height:95px}
+.figure{margin:24px 0;background:#1a1c1f;border-radius:14px;border:1px solid var(--line);padding:24px}.figure svg{width:100%;display:block;height:auto}.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin:22px 0}.palette div{font-size:14px;color:#cdd0d3}.palette i{display:block;border-radius:8px;height:35px;border:1px solid #4a4b4c;margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;list-style:none;font-size:18px;display:flex;justify-content:space-between;gap:10px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--acid)}details[open] summary:after{content:"−"}details p{padding:12px 26px 0 0}pre{background:#1b1d20;border:1px solid #393b3e;padding:19px;border-radius:10px;color:#d9f497;white-space:pre-wrap;overflow-wrap:anywhere}.checklist label{display:block;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.checklist input{margin:0 10px 0 0;accent-color:var(--acid);width:17px;height:17px}progress{width:100%;accent-color:var(--acid);height:10px}#count{color:var(--acid);font-size:14px}.note{font-size:14px;color:#acb0b4}footer{display:flex;justify-content:space-between;gap:20px;padding:0 0 42px;color:var(--muted)}article a:not(.btn),footer a{color:var(--acid);text-decoration:underline;text-underline-offset:4px}.mobile{display:none}
+@media(max-width:980px){nav{display:none}.hero{grid-template-columns:46% 54%;min-height:0}h1{font-size:6.7vw}.hero .btn{font-size:14px;padding:11px 15px}.board{padding:18px 5%}main{grid-template-columns:21% 1fr}.catalog{grid-template-columns:repeat(2,1fr)}.palette{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){.wrap{width:90%}.hero,main{display:block}.hero{padding:44px 0}.hero .lead{padding:0}.hero h1{font-size:clamp(56px,13vw,78px);margin:20px 0}.board{margin-top:32px;gap:12px;padding:16px 4%}.sheet{width:93%}.opts label{font-size:13px}.swatches{gap:9px}.swatches button{width:18px;height:18px}.mono{font-size:12px}.logo{font-size:17px;gap:7px}.logo svg{width:27px}.tag{font-size:12px}header .wrap{height:62px}header .btn{font-size:13px;padding:8px 12px}main{padding-top:28px}aside{position:static;display:block;margin-bottom:36px}aside a{display:inline-block;margin-right:15px;font-size:14px}aside .mono{display:block}.steps{grid-template-columns:1fr}.step svg{float:left;margin-right:16px}.catalog{gap:9px}.catalog strong{font-size:14px;padding:0 9px}.figure{padding:8px}section{margin-bottom:40px;padding-bottom:42px}.actions{margin-top:22px}.eyebrow{font-size:12px}.head .mono{letter-spacing:.3px}footer{font-size:14px}#grid>*{height:9vw}.month{font-size:8vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="top">
+<header><div class="wrap"><a href="#top" class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect fill="#d5ff51" width="36" height="36" rx="9"/><path d="M8 11H28V28H8Z M8 16H28M13 8V13M23 8V13M13 21H17M19 21H23M13 24H17" fill="none" stroke="#151617" stroke-width="2.4"/></svg>Calendar Studio AI</a><nav><a href="#start">Быстрый старт</a><a href="#layouts">Шаблоны</a><a href="#print">Печать</a><a href="#help">Вопросы</a></nav><a class="btn" href="CalendarStudioAI.zip" download>Скачать ZIP</a></div></header>
+<div class="wrap hero"><div>
+<div class="eyebrow">Руководство для Illustrator</div>
+<h1>Calendar<br>Studio <span>AI</span></h1>
+<p class="lead">От календарной сетки до печатного макета. Настройте даты, типографику и цвет, а через год обновите тот же дизайн.</p>
+<div class="actions"><a href="#start" class="btn">Начать работу</a><a class="btn outline" href="#layouts">12 шаблонов</a><a class="btn outline" href="CalendarStudioAI.jsx" download>Скачать JSX</a></div>
+<p class="hint">Версия 3.2 &nbsp; / &nbsp; JSX &nbsp; / &nbsp; Adobe Illustrator</p>
+</div>
+<div class="board"><div class="head"><span class="mono">Интерактивный пример</span><div class="arrows"><button id="prev" aria-label="Предыдущий месяц"><svg viewBox="0 0 16 16"><path d="M10 3L5 8L10 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button><button id="next" aria-label="Следующий месяц"><svg viewBox="0 0 16 16"><path d="M6 3L11 8L6 13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div>
+<div class="sheet"><div class="month" id="month" aria-live="polite"></div><div id="grid"></div></div>
+<div class="opts"><div class="swatches"></div><label><input id="compact" type="checkbox" checked>До пяти строк</label></div></div></div>
+<main class="wrap"><aside><span class="mono">Руководство</span><input id="search" type="search" aria-label="Поиск по руководству" placeholder="Поиск по разделам"></aside>
+<article>
+<p id="none" hidden>Ничего не найдено. Попробуйте «цвет», «даты» или «печать».</p>
+<section id="start" data-nav="Быстрый старт"><h2>Первый календарь</h2>
+<p>Скачайте архив и распакуйте его. Для запуска достаточно файла <strong>CalendarStudioAI.jsx</strong>. Дополнительная панель в архиве предназначена для ручной установки.</p>
+<div class="steps">
+<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10H16L20 14H36V33H4ZM4 19H36"/></svg><strong>Откройте скрипт</strong>Файл → Сценарии → Другой сценарий… Выберите JSX.</div>
+<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 6H35V34H5ZM5 16H35M15 16V34M25 16V34M5 25H35"/></svg><strong>Загрузите шаблон</strong>Откройте «Каталог». Выберите макет и укажите год и месяцы.</div>
+<div class="step"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20Q20 -5 37 20Q20 45 3 20Z"/><circle cx="20" cy="20" r="6"/></svg><strong>Проверьте результат</strong>Нажмите «Предпросмотр». Выберите «Оставить» или «К настройкам».</div></div>
+<p class="call">Для первого теста выберите август 2027 года и начните неделю с понедельника. Включите «До 5 строк» и сравните пары 23/30 и 24/31 с примером наверху страницы.</p>
+<h3>Как попасть точно в макет</h3><p>До запуска выделите один замкнутый прямоугольник. В разделе «Макет» выберите размещение в границах контура. Поля отсчитываются внутрь. Для прилегания к его краям задайте 0 мм. Контур остаётся в документе.</p>
+</section>
+<section id="layouts" data-nav="Каталог макетов"><h2>Выберите формат</h2><p>Нажмите на схему, чтобы увидеть настройки. В Illustrator одноимённые шаблоны находятся в «Каталоге». Готовый шаблон настраивает новый документ CMYK.</p><div class="catalog"></div><div class="call" id="choice" aria-live="polite"></div>
+<h3>Панель и навигация</h3><p>Список вверху переключает основные и дополнительные настройки. Стрелки у эскиза листают месяцы. «Весь год» даёт обзор выбранного периода, а масштаб увеличивает центральную часть эскиза. </p><h3>Числовые поля и колесо мыши</h3><p>Щёлкните в поле. Клавиши <kbd>↑</kbd> и <kbd>↓</kbd> меняют значение на 1, с <kbd>Shift</kbd> — на 0,1. Год и трекинг меняются целыми шагами.</p><p class="call">Если Illustrator в Windows не передаёт прокрутку, установите <a href="https://www.autohotkey.com/">AutoHotkey v2</a> и запустите <code>CalendarWheel.ahk</code> из архива. Выберите числовое поле в версии 3.2. Когда в заголовке появится <code>[#]</code>, колесо будет менять выбранное значение. Для завершения откройте меню значка AutoHotkey в области уведомлений и нажмите Exit.</p><h3>Свой шаблон</h3><p>Нажмите «Сохранить…», укажите имя. Для переноса используйте «Размеры → Экспорт настроек…» и загрузите файл <code>.cgrid</code> на другом компьютере. Подключённые файлы и шрифты переносятся отдельно.</p>
+</section>
+<section id="edit" data-nav="Обновление группы"><h2>Тот же дизайн, новый год</h2>
+<ol><li>Сохраните рабочий документ в AI. Выделите группу, созданную версией 3.0–3.2, или объект внутри неё.</li><li>Снова запустите JSX. Проверьте год и параметры. Заново подключите внешние файлы событий, поправок и логотипа, если они нужны.</li><li>Нажмите <strong>«Обновить выделенный»</strong>. Появится новый слой, а исходная группа останется скрытой. Чтобы вернуться к ней, включите её видимость в «Слоях» и удалите новую версию.</li></ol>
+<p>Обновление работает с одним листом. Параметры записываются в примечание группы. Перемещение учитывается, изменения отдельных букв и ручное масштабирование не воспроизводятся. Для версии 2.1 создайте новую группу один раз.</p>
+</section>
+<section id="style" data-nav="Типографика и цвет"><h2>Типографика и цвет</h2><p>Меню «Дополнительно» открывает ещё шесть вкладок. В «Тексте» задайте масштаб, сдвиг и трекинг для каждого элемента. Кнопка копирования переносит шрифт, размер, цвет и параметры из первого списка во второй.</p><div class="palette"></div>
+<p>Выберите схему и нажмите «Применить цвета». Геометрия макета останется прежней. Для отдельного цвета нажмите образец, выберите цвет документа или введите проценты CMYK.</p>
+<h3>Выравнивание и интервалы</h3><p>В «Ячейках» выберите одну из девяти позиций. В «Размеры» задайте ширину и высоту в мм, трекинг и сдвиг пар. 0 в размерах ячейки или кегле включает автоматический расчёт. Пустое поле трекинга наследует общее значение.</p>
+<p class="call">У «№» тот же шрифт и кегль, что у дней недели. При применении палитры знак № и номера недель получают цвет соседних дат. Отдельный цвет можно выбрать вручную в строке «Номера недель». Номера ISO выровнены по базовой линии чисел месяца. Для точного совпадения оставьте сдвиг номера недели равным нулю. При включённой автоподгонке самый широкий заголовок определяет общий размер.</p>
+<h3>Свободное пространство</h3><p>Вкладка «Вставки» использует самую длинную свободную часть первой или последней строки. Для мини-месяца нужно три ячейки, для заметок, рекламы, праздников или картинки — две. Для QR-кода выберите готовое изображение с белыми полями. Проверьте его камерой на пробном отпечатке.</p>
+</section>
+<section id="quarter" data-nav="Квартальный календарь"><h2>Три месяца на листе</h2><p>Выберите квартальный шаблон. В «Дополнительно → Квартал» настройте центральный блок, полосу под пружину, отверстие и место под рекламу. Ниже показан январский лист с переходом через границу года.</p>
+<div class="figure"><svg viewBox="0 0 640 410" role="img" aria-label="Схема квартального календаря с тремя блоками, местом для рекламы и пружины"><defs><pattern id="cells" width="32" height="12" patternUnits="userSpaceOnUse"><rect x="5" y="1" width="19" height="7" rx="1" fill="#75808a"/></pattern></defs>
+<rect x="42" y="9" width="271" height="390" rx="4" fill="#eef2ed"/><rect x="55" y="22" width="245" height="53" fill="#2c3439"/><circle cx="177" cy="31" r="4" fill="#eef2ed"/><path stroke-width="6" stroke-dasharray="4 5" stroke="#525961" d="M56 85H300"/>
+<g fill="url(#cells)"><rect x="65" y="126" width="224" height="48"/><rect x="65" y="228" width="224" height="60"/><rect x="65" y="336" width="224" height="48"/></g>
+<rect x="55" y="185" width="245" height="36" fill="#d5ff51"/><g text-anchor="middle" fill="#161819" font-size="16"><text x="177" y="112">Декабрь 2026</text><text x="177" y="210" font-weight="bold" font-size="21">Январь 2027</text><text x="177" y="321">Февраль 2027</text></g>
+<g fill="none" stroke="#a4bd62" stroke-width="1.5"><path d="M194 48H368M298 85H368M299 146H368M299 203H368M299 352H368"/></g>
+<g font-size="19" fill="#eff3ea"><text x="385" y="54">Рекламное поле</text><text x="385" y="91">Место под пружину</text><text x="385" y="152">Прошлый месяц</text><text x="385" y="209" fill="#d5ff51">Центральный блок</text><text x="385" y="358">Следующий месяц</text></g></svg></div>
+<p>12 листов охватывают январь–декабрь. Для 13 добавляется предыдущий декабрь, для 14 — ещё и следующий январь. Эти настройки относятся к центральным месяцам. Для нескольких листов выберите новый документ.</p>
+<p class="call">Пикколо и метки центра рисуются как печатные объекты. Сверьте положение с типографией. Перед печатью удалите те метки, которые нужны только для сборки.</p></section>
+<section id="dates" data-nav="Даты и события"><h2>Выходные и события</h2><p>На вкладке «РФ и даты» включите пятидневку за 2025–2027 годы или выберите свои выходные. «Разметить даты…» открывает месяц. Выберите статус, нажмите на числа и примените изменения. Повторный щелчок тем же статусом возвращает автоматический расчёт.</p>
+<h3>Приоритет оформления</h3><div class="steps"><div class="step"><strong>Ручной статус</strong>Имеет высший приоритет. Отмечен звёздочкой.</div><div class="step"><strong>Личная дата</strong>Задаёт цвет, но не меняет статистику рабочего времени.</div><div class="step"><strong>Файл и календарь</strong>Значения из файла заменяют базовое расписание.</div></div>
+<h3>Поправки к рабочим дням</h3><p>Текстовый файл UTF-8 без заголовка. Коды П, В, Р и С обозначают праздник, выходной, рабочий и сокращённый день. «Обновить и сверить» перечитывает файл. Автоматической загрузки через интернет нет. Для сверки доступны календари <a href="https://www.consultant.ru/law/ref/calendar/proizvodstvennye/2025/">2025</a>, <a href="https://www.consultant.ru/law/ref/calendar/proizvodstvennye/2026/">2026</a> и <a href="https://www.consultant.ru/law/ref/calendar/proizvodstvennye/2027/">2027</a>.</p><pre>2027-02-20;С
+2027-02-22;В
+2027-02-23;П</pre>
+<h3>Подписи событий</h3><p>Для надписей используйте отдельное поле «Дополнительно → События». В CSV строка без года повторяется ежегодно. В ICS используется дата начала, для ежегодного повтора — месяц и число. Часовые пояса, исключения и сложные правила повторов не пересчитываются.</p>
+<pre>2027-04-15;Презентация проекта
+09-01;День знаний
+11-16;День рождения</pre>
+<p>Для профессиональных праздников и именин используйте свой перечень. Встроены примеры для Дня знаний, Дня учителя, Дня работников леса и именин Татьяны. Фазы Луны оцениваются по среднему циклу и могут отличаться от астрономических дат. Часы рассчитываются для пятидневки. Перед тиражом проверьте региональные переносы.</p>
+</section>
+<section id="print" data-nav="Печать и экспорт"><h2>Перед отправкой в печать</h2><p>Во вкладке «Дополнительно → Печать» укажите папку и формат. Экспорт создаёт отдельные документы с объектами календаря. Для передачи вместе с фоновым дизайном сохраните весь документ из Illustrator.</p>
+<div class="figure"><div class="head"><strong>Контрольный список</strong><span id="count"></span></div><progress id="progress" max="6" value="0"></progress><div class="checklist"></div></div>
+<p>«Текст в кривые» меняет сам результат. Сохраните редактируемую версию до включения опции. «Чёрный 100 K» применяется к чистому чёрному в документе CMYK. Проверка скрипта подсчитывает мелкий текст, объекты RGB и выход за границы. Изображения, профили, наложение красок и качество QR-кодов проверьте отдельно. Настройка вылетов расширяет область PDF, но фон нужно продлить самостоятельно.</p>
+<h3>Что попадёт в файлы</h3><p>Для многостраничной сетки экспортируется каждый лист. При разделении обычной сетки каждый месяц получает отдельный файл с полями 3 мм. Годовой заголовок остаётся на общем листе. При совпадении имён добавляется числовой суффикс.</p></section>
+<section id="help" data-nav="Частые вопросы"><h2>Частые вопросы</h2>
+<details><summary>Чем эскиз отличается от предпросмотра?</summary><p>Эскиз рассчитывает приблизительные размеры шрифта и показывает размещение. Внешняя картинка обозначена надписью. Кнопка «Предпросмотр» строит настоящий макет в Illustrator. Если меняете год или язык, обязательно проверьте длинные названия.</p></details>
+<details><summary>Как убрать шестую строку?</summary><p>В обычном календаре включите «До 5 строк». Планинг и режимы с дополнительными подписями сохраняют отдельные ячейки. В месяце из четырёх недель высота строки берётся у соседних месяцев.</p></details>
+<details><summary>Как вернуть прежнее оформление?</summary><p>«Назад» возвращает предыдущие параметры в текущем окне. «Сброс вкладки» восстанавливает исходные значения полей этой вкладки. Перед экспериментом сохраните именованный шаблон.</p></details>
+<details><summary>Как создать вечный календарь?</summary><p>В «Ячейках» включите «Вечная сетка», выберите первый день и число дней. Получится универсальный блок без привязки к конкретному году и государственным праздникам.</p></details>
+<details><summary>Можно ли пользоваться без панели?</summary><p>Да. Основной инструмент — самостоятельный JSX. В комплекте есть исходники дополнительной CEP-панели запуска. Они не подписаны, установка зависит от среды Adobe. Запуск JSX через меню Illustrator не требует установки панели.</p></details>
+<details><summary>Почему не загружается шаблон с другого компьютера?</summary><p>Проверьте расширение .cgrid, наличие шрифтов и пути к файлам. Шаблон не содержит сами шрифты. При нехватке места верните ширину и высоту ячейки к 0 и проверьте поля и интервалы.</p></details>
+</section>
+</article></main>
+<footer class="wrap"><span>Calendar Studio AI · 3.2</span><a href="#top">В начало</a></footer>
+<script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const months="Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь".split(" ");
+let date=new Date(2027,7,1);
+function calendar(){
+ let y=date.getFullYear(),m=date.getMonth(),off=(date.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),rows=Math.ceil((off+n)/7);
+ let fold=$('#compact').checked&&rows===6;
+ $('#month').innerHTML=months[m]+"<span>"+y+"</span>";
+ let html="пн вт ср чт пт сб вс".split(" ").map((s,i)=>'<div class="wd '+(i>=5?'red':'')+'">'+s+'.</div>').join("");
+ for(let i=0;i<7*(fold?5:rows);i++){
+ let day=i+1-off,dim=day<1||day>n,v=dim?new Date(y,m,day).getDate():day;
+ if(fold&&i>=28&&day+7<=n)v='<span style="font-size:.77em"><sup>'+day+'</sup>/<sub>'+(day+7)+'</sub></span>';
+ html+='<div class="'+(dim?'dim':day===12?'focus':i%7>=5?'red':'')+'"><b>'+v+'</b></div>';
+ }
+ $('#grid').innerHTML=html;
+}
+$('#prev').onclick=()=>{date.setMonth(date.getMonth()-1);calendar()};$('#next').onclick=()=>{date.setMonth(date.getMonth()+1);calendar()};$('#compact').onchange=calendar;calendar();
+['#d5ff51','#fd9366','#8acaff','#c0a3ff','#ff97b4'].forEach((c,i)=>{
+ let b=document.createElement('button');b.style.setProperty('--c',c);b.setAttribute('aria-pressed',!i);b.setAttribute('aria-label',['Лайм','Апельсин','Голубой','Сирень','Розовый'][i]);b.onclick=()=>{all('.swatches button').forEach(t=>t.setAttribute('aria-pressed',t===b));$('.board').style.setProperty('--accent',c)};$('.swatches').append(b);
+});
+const layouts=[
+['Настенный','A3, вертикально. Три столбца, четыре ряда. Для заголовков используются полосы.',3,4],
+['Год на листе','A4, горизонтально. Четыре столбца и три ряда. Компактная сетка для офиса.',4,3],
+['Карманный','100 × 70 мм. Соседние даты и номера недель отключены. Обязательно распечатайте образец в масштабе 100%.',4,3],
+['Квартальный','A3. Предыдущий месяц, увеличенный центральный блок и следующий месяц. Интервалы между блоками задаются в «Макете».',1,3],
+['Перекидной','A4, 12 листов. Один месяц на монтажную область, даты расположены по неделям.',1,1],
+['Домик','210 × 100 мм. Двенадцать горизонтальных листов, без развёртки подставки.',1,1],
+['Планинг','A4, горизонтально. Даты в верхнем левом углу. В каждой ячейке остаётся место для заметок.',1,1],
+['Линейный','А3. В одной строке помещается весь месяц, названия дней недели расположены над числами.',1,12],
+['Вертикальный','A3. Один месяц на столбец. Числа читаются сверху вниз.',12,1],
+['Годовая таблица','12 строк и 31 столбец. У коротких месяцев последние ячейки остаются пустыми.',1,12],
+['Финансовый','A3. По три месяца в ряд, названия помечены номерами кварталов Q1–Q4.',3,4],
+['Мини-календарь','Двенадцать листов. В шапке по бокам от названия размещены миниатюры соседних месяцев.',1,1]];
+function scheme(i,n,m){
+ let width=[0,3,4,10].includes(i)?76:i===2?117:i===5?164:145,height=width===76?105:i===5?75:94;
+ let left=(210-width)/2,top=(126-height)/2;
+ const block=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+ let v=block(left-4,top-4,width+8,height+8,"#f0f3eb");
+ for(let y=0;y<m;y++)for(let x=0;x<n;x++){
+ let w=width/n,h=height/m,l=left+w*x,t=top+h*y;
+ let cols=i===7||i===9?31:i===8?1:7,rows=i===8?31:m===12?1:5;
+ let cap=h*(i===8?.08:i===9?0:.18);
+ if(i===11){v+=block(l,t,w*.2,cap,"#8d9297")+block(l+w*.8,t,w*.2,cap,"#8d9297")}
+ v+=block(l+(i===11?w*.24:1),t,i===11?w*.52:w-2,cap,(i===3&&y===1||i===10&&x===0)?"#97b840":"#303843");
+ for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){
+ const u=w/cols,r=(h-cap)/rows;
+ if(i===6)v+=block(l+a*u+.6,t+cap+b*r+.6,u-1.2,r-1.2,"#d4d7d0");
+ v+=block(l+(a+.18)*u,t+cap+(b+.18)*r,u*(i===6?.2:.64),r*(i===6?.2:.56),a%7>4||i===8&&b%7>4?"#f07a53":"#8a939d");
+ }
+ }
+ return '<svg viewBox="0 0 210 126" aria-hidden="true">'+v+'</svg>'
+}
+layouts.forEach(([title,desc,n,m],i)=>{
+ let b=document.createElement('button');b.innerHTML=scheme(i,n,m)+'<strong>'+title+'</strong>';b.onclick=()=>{all('.catalog button').forEach(x=>x.setAttribute("aria-pressed",x===b));$('#choice').innerHTML='<strong>'+title+'</strong><br>'+desc};$('.catalog').append(b);
+});$('.catalog button').click();
+['Классика 000000 D3272F E9E9E9','Корпоративная 173A60 138DBD E0F1FB','Природа 163C32 588629 E6F3DF','Премиальная 241F19 A27824 F6EBD4','Минимализм 343940 727B85 EEF0F1','Индустриальная 26303D F06420 EBE8E2','Пастель 655272 B95376 F6EDF7','Монохром 111111 777777 EEEEEE'].forEach(x=>{let [name,a,b,c]=x.split(' ');$('.palette').innerHTML+='<div><i style="background:linear-gradient(90deg,#'+a+' 33%,#'+b+' 33% 67%,#'+c+' 67%)"></i>'+name+'</div>'});
+['Размер листа, поля и вылеты согласованы с типографией','Год, дни недели и переносы проверены','Шрифты читаются на отпечатке в натуральную величину','Проверены CMYK и мелкий чёрный текст','Сохранён исходник с редактируемым текстом','Экспортированный PDF открыт и проверен'].forEach(t=>$('.checklist').innerHTML+='<label><input type="checkbox">'+t+'</label>');
+function count(){let n=all('.checklist :checked').length;$('#count').textContent=n+' из 6';$('#progress').value=n}$('.checklist').onchange=count;count();
+const sections=all('section');
+sections.forEach(s=>{let a=document.createElement('a');a.textContent=s.dataset.nav;a.href='#'+s.id;$('aside').append(a)});
+function filter(){
+ let q=$('#search').value.toLowerCase().trim();
+ sections.forEach((s,i)=>{s.hidden=!s.textContent.toLowerCase().includes(q);all('aside a')[i].hidden=s.hidden;all('aside a')[i].style.display=s.hidden?'none':''});
+ $('#none').hidden=sections.some(s=>!s.hidden);
+ all('details').forEach(d=>d.open=!!q&&d.textContent.toLowerCase().includes(q));
+}
+$('#search').oninput=filter;
+all('a[href^="#"]').forEach(a=>a.onclick=()=>{if($('#search').value){$('#search').value='';filter()}});
+function highlight(){const id=sections.filter(s=>!s.hidden&&s.getBoundingClientRect().top<=155).at(-1)?.id;all('aside a').forEach(a=>a.classList.toggle('current',a.hash==='#'+id))}
+addEventListener('scroll',highlight,{passive:true});highlight();
+</script></body></html>
